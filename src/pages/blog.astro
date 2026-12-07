@@ -1,0 +1,49 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+<BaseLayout title="Blog — Lens Studio" description="Photography guides from the Lens Studio team.">
+
+<style>
+  .ls-hero { padding: 10rem 1rem 4rem; text-align: center; }
+  .ls-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+  .ls-hero p { margin: 1rem auto 0; max-width: 44rem; color: rgb(75 85 99); font-size: 1.1rem; line-height: 1.6; }
+  .ls-wrap { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 5rem; }
+  .ls-grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 640px) { .ls-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .ls-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  .ls-card { border: 1px solid #e5e7eb; border-radius: 1rem; overflow: hidden; background: #fff; }
+  .ls-card img { width: 100%; height: 15rem; object-fit: cover; display: block; }
+  .ls-card-body { padding: 1.25rem; }
+  .ls-card-body h3 { font-size: 1.2rem; font-weight: 700; }
+  .ls-card-body p { color: #4b5563; font-size: .95rem; line-height: 1.6; margin-top: .4rem; }
+  .ls-price { color: #db2777; font-weight: 700; }
+  .ls-btn { display: inline-block; background: #111827; color: #fff; border-radius: .6rem; padding: .75rem 1.5rem; font-weight: 600; cursor: pointer; border: none; font-size: .95rem; text-decoration: none; }
+  .ls-btn:hover { opacity: .85; }
+  .ls-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .ls-filter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.5rem 0 .5rem; }
+  .ls-filter button { border: 1px solid #d1d5db; background: #fff; border-radius: 999px; padding: .6rem 1.2rem; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .ls-filter button.active { background: #111827; color: #fff; border-color: #111827; }
+  .ls-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  .ls-table td { padding: .8rem .5rem; border-bottom: 1px solid #eee; }
+  .ls-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .ls-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 44rem; margin: 0 auto; }
+  @media (max-width: 640px) { .ls-form { grid-template-columns: 1fr; } }
+  .ls-form label { display: block; font-size: .9rem; font-weight: 600; text-align: left; }
+  .ls-form input, .ls-form select, .ls-form textarea { width: 100%; margin-top: .35rem; border: 1px solid #d1d5db; border-radius: .6rem; padding: .7rem .8rem; font-size: .95rem; background: #fff; }
+  .ls-form .full { grid-column: 1 / -1; }
+  .ls-success { display: none; max-width: 44rem; margin: 0 auto; border: 1px solid #86efac; background: #f0fdf4; border-radius: 1rem; padding: 1.75rem; text-align: center; }
+  .ls-success.show { display: block; }
+  .ls-success h3 { font-size: 1.3rem; font-weight: 700; color: #15803d; }
+  .ls-success p { margin-top: .5rem; color: #374151; }
+  .ls-article { border: 1px solid #e5e7eb; border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; background: #fff; }
+  .ls-article h2 { font-size: 1.5rem; font-weight: 700; }
+  .ls-article h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.25rem; }
+  .ls-article p { color: #4b5563; line-height: 1.65; margin-top: .75rem; }
+  .ls-article img { width: 100%; height: 18rem; object-fit: cover; border-radius: .75rem; margin-top: 1rem; }
+  dialog#lightbox { border: none; border-radius: .75rem; padding: 0; max-width: 90vw; background: #000; color: #fff; }
+  dialog#lightbox::backdrop { background: rgba(0,0,0,.75); }
+</style>
+<section class="ls-hero"><h1>From the blog</h1><p>Timelines, posing tips and how to choose a photographer — from a team that has shot 400 weddings.</p></section>
+<div class="ls-wrap" style="max-width:56rem"><article class="ls-article"><p style="color:#db2777;font-weight:700;font-size:.9rem">Weddings · By Alex Morgan</p><h2 style="margin-top:.5rem">The wedding photography timeline that actually works</h2><p><em>Twelve hours, 500 photos, zero stress. The timeline we use for every wedding — and why the 'golden hour' slot matters more than the first dance.</em></p><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" alt="The wedding photography timeline that actually works" loading="lazy" /><p>After 400 weddings, I can tell you the timeline matters more than the camera. Here's the one we build for every couple.</p><h3>The shape of the day</h3><p>Preparations (2 hours) → ceremony → confetti and congratulations (30 min) → family groups (20 min, no more) → couple portraits at golden hour (30 min) → dinner, speeches, first dance → party.</p><h3>The two rules</h3><p>**Family groups: 20 minutes maximum.** List them in advance, ten groups at most, and appoint a wrangler who knows everyone's face. Every minute over twenty is a minute stolen from your drinks reception.</p><p>**Golden hour is sacred.** The last hour before sunset is the best light of the day. We schedule couple portraits then — not at noon, when the light is harsh and everyone's squinting.</p><h3>What to skip</h3><p>The 'fake exit' sparkler shot at midnight looks great on Instagram and takes 20 minutes of your party. Do it once, quickly, or skip it — your guests will thank you.</p></article><article class="ls-article"><p style="color:#db2777;font-weight:700;font-size:.9rem">Portraits · By Sofia Reyes</p><h2 style="margin-top:.5rem">Camera shy? How to look natural in portraits</h2><p><em>Ninety per cent of our clients say they hate having their photo taken. Here's exactly what we do in the first five minutes to change that.</em></p><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1200&q=80" alt="Camera shy? How to look natural in portraits" loading="lazy" /><p>Almost everyone who books a portrait session starts by telling us they hate being photographed. By the end, they're asking if we can do a few more. Here's how.</p><h3>The first five minutes</h3><p>We don't take a single photo for the first five minutes. We talk, we walk, we find the light. The camera stays at my side. By the time I lift it, you're already mid-conversation — and that's when the real photos happen.</p><h3>Movement beats posing</h3><p>Stand still and smile at a lens and anyone looks stiff. Walk towards me, fix your sleeve, laugh at something your partner said — movement gives your body something honest to do, and honesty photographs beautifully.</p><h3>What to wear</h3><p>Solid colours, layers, and something you already feel good in. Avoid logos, neon, and anything you'd never normally wear. Bring one spare outfit; changing gives us a natural break and a second look.</p><h3>The secret</h3><p>The best portraits aren't of people looking perfect. They're of people looking like themselves, on a good day. That's the whole job.</p></article><article class="ls-article"><p style="color:#db2777;font-weight:700;font-size:.9rem">Weddings · By Alex Morgan</p><h2 style="margin-top:.5rem">How to choose a wedding photographer (and the questions to ask)</h2><p><em>Style, coverage, delivery, albums — and the red flags that mean you should keep looking. A straight guide from a photographer who has been on both sides.</em></p><img src="https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?auto=format&fit=crop&w=1200&q=80" alt="How to choose a wedding photographer (and the questions to ask)" loading="lazy" /><p>Choosing a wedding photographer is one of the few wedding decisions that outlasts the day. The cake gets eaten; the photos are what you keep. Here's how to choose well.</p><h3>Look at full galleries, not highlights</h3><p>Anyone can produce ten beautiful images. Ask to see a full wedding — preparations to party — and look at the boring parts: the family groups, the speeches, the dancing. That's where skill shows.</p><h3>Five questions to ask</h3><ol style="margin-top:.75rem;padding-left:1.5rem;line-height:1.7;color:#4b5563"><li>Have you shot at our venue? 2. What happens if you're ill on the day? (We always have a backup photographer.) 3. How many images do we get, and when? 4. Who owns the copyright, and can we print freely? 5. What does the album process look like?</li></ol><h3>Red flags</h3><p>No contract. No backup plan. A price far below everyone else's (it usually means inexperience or missing insurance). And a photographer who won't show you a full gallery — there's a reason.</p><h3>Trust your gut</h3><p>You'll spend more time with your photographer on your wedding day than with almost anyone else. If you don't enjoy their company in a 30-minute meeting, you won't enjoy twelve hours with them. Choose someone you actually like.</p></article><article class="ls-article"><p style="color:#db2777;font-weight:700;font-size:.9rem">Portraits · By Sofia Reyes</p><h2 style="margin-top:.5rem">What to wear for your portrait session</h2><p><em>The clothes matter less than you think — and more than you'd guess. The rules we give every client before a shoot.</em></p><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1200&q=80" alt="Portrait session in soft window light" loading="lazy" /><h3>Start with what you already love</h3><p>Wear something you already feel good in — not something new that you'll fidget with. Solid colours photograph best; layers add depth and give us something to play with. Bring one spare outfit: changing gives us a natural break and a second look.</p><h3>What to avoid</h3><p>Logos, neon, busy patterns and anything you'd never normally wear. White is fine in the studio but can blow out in bright sun; black is elegant but swallows detail in shade. And iron it — the camera sees every crease your mirror forgives.</p></article>
+</div>
+</BaseLayout>

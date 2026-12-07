@@ -1,0 +1,48 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+<BaseLayout title="FAQ — Lens Studio" description="Frequently asked questions about Lens Studio photography.">
+
+<style>
+  .ls-hero { padding: 10rem 1rem 4rem; text-align: center; }
+  .ls-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+  .ls-hero p { margin: 1rem auto 0; max-width: 44rem; color: rgb(75 85 99); font-size: 1.1rem; line-height: 1.6; }
+  .ls-wrap { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 5rem; }
+  .ls-grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 640px) { .ls-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .ls-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  .ls-card { border: 1px solid #e5e7eb; border-radius: 1rem; overflow: hidden; background: #fff; }
+  .ls-card img { width: 100%; height: 15rem; object-fit: cover; display: block; }
+  .ls-card-body { padding: 1.25rem; }
+  .ls-card-body h3 { font-size: 1.2rem; font-weight: 700; }
+  .ls-card-body p { color: #4b5563; font-size: .95rem; line-height: 1.6; margin-top: .4rem; }
+  .ls-price { color: #db2777; font-weight: 700; }
+  .ls-btn { display: inline-block; background: #111827; color: #fff; border-radius: .6rem; padding: .75rem 1.5rem; font-weight: 600; cursor: pointer; border: none; font-size: .95rem; text-decoration: none; }
+  .ls-btn:hover { opacity: .85; }
+  .ls-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .ls-filter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.5rem 0 .5rem; }
+  .ls-filter button { border: 1px solid #d1d5db; background: #fff; border-radius: 999px; padding: .6rem 1.2rem; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .ls-filter button.active { background: #111827; color: #fff; border-color: #111827; }
+  .ls-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  .ls-table td { padding: .8rem .5rem; border-bottom: 1px solid #eee; }
+  .ls-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .ls-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 44rem; margin: 0 auto; }
+  @media (max-width: 640px) { .ls-form { grid-template-columns: 1fr; } }
+  .ls-form label { display: block; font-size: .9rem; font-weight: 600; text-align: left; }
+  .ls-form input, .ls-form select, .ls-form textarea { width: 100%; margin-top: .35rem; border: 1px solid #d1d5db; border-radius: .6rem; padding: .7rem .8rem; font-size: .95rem; background: #fff; }
+  .ls-form .full { grid-column: 1 / -1; }
+  .ls-success { display: none; max-width: 44rem; margin: 0 auto; border: 1px solid #86efac; background: #f0fdf4; border-radius: 1rem; padding: 1.75rem; text-align: center; }
+  .ls-success.show { display: block; }
+  .ls-success h3 { font-size: 1.3rem; font-weight: 700; color: #15803d; }
+  .ls-success p { margin-top: .5rem; color: #374151; }
+  .ls-article { border: 1px solid #e5e7eb; border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; background: #fff; }
+  .ls-article h2 { font-size: 1.5rem; font-weight: 700; }
+  .ls-article h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.25rem; }
+  .ls-article p { color: #4b5563; line-height: 1.65; margin-top: .75rem; }
+  .ls-article img { width: 100%; height: 18rem; object-fit: cover; border-radius: .75rem; margin-top: 1rem; }
+  dialog#lightbox { border: none; border-radius: .75rem; padding: 0; max-width: 90vw; background: #000; color: #fff; }
+  dialog#lightbox::backdrop { background: rgba(0,0,0,.75); }
+</style>
+<section class="ls-hero"><h1>Frequently asked questions</h1><p>Can't find your answer? Call +44 20 7946 0440 or email hello@lensstudio.co.uk — we reply within one working day.</p></section>
+<div class="ls-wrap" style="max-width:56rem"><details style="border:1px solid #e5e7eb;border-radius:.75rem;padding:1.1rem 1.25rem;margin-bottom:1rem;background:#fff"><summary style="cursor:pointer;font-weight:700;list-style:none">How far in advance should we book? <span style="float:right;color:#db2777">+</span></summary><p style="margin-top:.75rem;color:#4b5563;line-height:1.65">Weddings: 9–12 months ahead, especially May–September Saturdays — we shoot around 40 a year and dates go fast. Portraits and commercial work: usually 2–4 weeks' notice is enough, and we can often fit in a last-minute session midweek.</p></details><details style="border:1px solid #e5e7eb;border-radius:.75rem;padding:1.1rem 1.25rem;margin-bottom:1rem;background:#fff"><summary style="cursor:pointer;font-weight:700;list-style:none">How many photos will we receive? <span style="float:right;color:#db2777">+</span></summary><p style="margin-top:.75rem;color:#4b5563;line-height:1.65">A full wedding day delivers 500–700 edited images; a portrait session 40–60; a commercial half day 80–120. Every image is individually edited — colour, exposure and cropping — and the best ones are retouched in detail. We never deliver unedited images.</p></details><details style="border:1px solid #e5e7eb;border-radius:.75rem;padding:1.1rem 1.25rem;margin-bottom:1rem;background:#fff"><summary style="cursor:pointer;font-weight:700;list-style:none">Do you travel for weddings? <span style="float:right;color:#db2777">+</span></summary><p style="margin-top:.75rem;color:#4b5563;line-height:1.65">Yes — we've shot weddings in Scotland, Tuscany, the Algarve and New York. UK travel is included in our wedding packages; for destination weddings we charge flights and two nights' accommodation at cost, with no extra fee.</p></details><details style="border:1px solid #e5e7eb;border-radius:.75rem;padding:1.1rem 1.25rem;margin-bottom:1rem;background:#fff"><summary style="cursor:pointer;font-weight:700;list-style:none">What happens if it rains? <span style="float:right;color:#db2777">+</span></summary><p style="margin-top:.75rem;color:#4b5563;line-height:1.65">We plan for it. Every wedding timeline includes a wet-weather version, we carry lighting for indoor portraits, and some of our favourite images were shot in the rain. If the forecast is truly terrible we can also move a portrait session free of charge up to 48 hours before.</p></details><details style="border:1px solid #e5e7eb;border-radius:.75rem;padding:1.1rem 1.25rem;margin-bottom:1rem;background:#fff"><summary style="cursor:pointer;font-weight:700;list-style:none">Can we print our photos anywhere? <span style="float:right;color:#db2777">+</span></summary><p style="margin-top:.75rem;color:#4b5563;line-height:1.65">Yes — your gallery includes a print release, so you can print wherever you like. We also offer fine-art prints and albums through our lab, which we recommend for anything you'll frame: the colour accuracy is noticeably better than high-street printing.</p></details><details style="border:1px solid #e5e7eb;border-radius:.75rem;padding:1.1rem 1.25rem;margin-bottom:1rem;background:#fff"><summary style="cursor:pointer;font-weight:700;list-style:none">Do you offer videography? <span style="float:right;color:#db2777">+</span></summary><p style="margin-top:.75rem;color:#4b5563;line-height:1.65">We partner with two filmmakers we trust and can bundle photo + film for weddings. Ask when you enquire — combined packages start at £3,200 and include a 3-minute highlight film and full ceremony edit.</p></details></div>
+</BaseLayout>

@@ -1,0 +1,65 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+<BaseLayout title="Contact & booking — Lens Studio" description="Book a shoot with Lens Studio, Shoreditch, London.">
+
+<style>
+  .ls-hero { padding: 10rem 1rem 4rem; text-align: center; }
+  .ls-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+  .ls-hero p { margin: 1rem auto 0; max-width: 44rem; color: rgb(75 85 99); font-size: 1.1rem; line-height: 1.6; }
+  .ls-wrap { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 5rem; }
+  .ls-grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 640px) { .ls-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .ls-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  .ls-card { border: 1px solid #e5e7eb; border-radius: 1rem; overflow: hidden; background: #fff; }
+  .ls-card img { width: 100%; height: 15rem; object-fit: cover; display: block; }
+  .ls-card-body { padding: 1.25rem; }
+  .ls-card-body h3 { font-size: 1.2rem; font-weight: 700; }
+  .ls-card-body p { color: #4b5563; font-size: .95rem; line-height: 1.6; margin-top: .4rem; }
+  .ls-price { color: #db2777; font-weight: 700; }
+  .ls-btn { display: inline-block; background: #111827; color: #fff; border-radius: .6rem; padding: .75rem 1.5rem; font-weight: 600; cursor: pointer; border: none; font-size: .95rem; text-decoration: none; }
+  .ls-btn:hover { opacity: .85; }
+  .ls-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .ls-filter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.5rem 0 .5rem; }
+  .ls-filter button { border: 1px solid #d1d5db; background: #fff; border-radius: 999px; padding: .6rem 1.2rem; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .ls-filter button.active { background: #111827; color: #fff; border-color: #111827; }
+  .ls-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  .ls-table td { padding: .8rem .5rem; border-bottom: 1px solid #eee; }
+  .ls-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .ls-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 44rem; margin: 0 auto; }
+  @media (max-width: 640px) { .ls-form { grid-template-columns: 1fr; } }
+  .ls-form label { display: block; font-size: .9rem; font-weight: 600; text-align: left; }
+  .ls-form input, .ls-form select, .ls-form textarea { width: 100%; margin-top: .35rem; border: 1px solid #d1d5db; border-radius: .6rem; padding: .7rem .8rem; font-size: .95rem; background: #fff; }
+  .ls-form .full { grid-column: 1 / -1; }
+  .ls-success { display: none; max-width: 44rem; margin: 0 auto; border: 1px solid #86efac; background: #f0fdf4; border-radius: 1rem; padding: 1.75rem; text-align: center; }
+  .ls-success.show { display: block; }
+  .ls-success h3 { font-size: 1.3rem; font-weight: 700; color: #15803d; }
+  .ls-success p { margin-top: .5rem; color: #374151; }
+  .ls-article { border: 1px solid #e5e7eb; border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; background: #fff; }
+  .ls-article h2 { font-size: 1.5rem; font-weight: 700; }
+  .ls-article h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.25rem; }
+  .ls-article p { color: #4b5563; line-height: 1.65; margin-top: .75rem; }
+  .ls-article img { width: 100%; height: 18rem; object-fit: cover; border-radius: .75rem; margin-top: 1rem; }
+  dialog#lightbox { border: none; border-radius: .75rem; padding: 0; max-width: 90vw; background: #000; color: #fff; }
+  dialog#lightbox::backdrop { background: rgba(0,0,0,.75); }
+</style>
+<section class="ls-hero"><h1>Book a shoot</h1><p>Tell us about your day — venue, date, style you love. We'll confirm availability within one working day and hold your date for 7 days, free.</p></section>
+<div class="ls-wrap"><div class="ls-grid" style="margin-bottom:2.5rem"><div class="ls-card"><div class="ls-card-body"><h3>Visit the studio</h3><p>5 Shoreditch High Street, London E1 6PG<br />Mon–Fri 9:00–18:00 · Shoots 7 days a week · Studio hire by appointment</p></div></div><div class="ls-card"><div class="ls-card-body"><h3>Call us</h3><p>+44 20 7946 0440<br />Mon–Fri 9:00–18:00.</p></div></div><div class="ls-card"><div class="ls-card-body"><h3>Email us</h3><p>hello@lensstudio.co.uk<br />We reply within one working day.</p></div></div></div><div class="ls-form-box"><form class="ls-form" novalidate><label>Your name<input type="text" name="name" required placeholder="Jane Smith" /></label><label>Email<input type="email" name="email" required placeholder="jane@example.com" /></label><label>Phone<input type="tel" name="phone" placeholder="07700 900123" /></label><label>Type of shoot<select name="shoot" required><option>Wedding</option><option>Engagement</option><option>Portrait session</option><option>Family session</option><option>Headshots</option><option>Commercial / brand</option><option>Event coverage</option></select></label><label>Date of shoot<input type="date" name="date" /></label><label class="full">Tell us about your day<textarea name="message" rows="4" placeholder="Venue, number of guests, style you love — anything that helps us plan."></textarea></label><div class="full"><button type="submit" class="ls-btn" style="width:100%">Check availability</button></div></form><div class="ls-success"><h3>Thank you, <span class="guest-name">friend</span> — request received!</h3><p>We'll confirm availability within one working day and hold your date for 7 days, free.</p><p>Your reference number is <strong class="ref-code"></strong>.</p></div></div></div>
+<script>
+  document.querySelectorAll('.ls-form').forEach(function (form) {
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      var box = form.closest('.ls-form-box');
+      var success = box ? box.querySelector('.ls-success') : null;
+      var refEl = success ? success.querySelector('.ref-code') : null;
+      if (refEl) refEl.textContent = 'LS-' + new Date().getFullYear() + '-' + Math.floor(1000 + Math.random() * 9000);
+      var nameInput = form.querySelector('[name="name"]');
+      var nameEl = success ? success.querySelector('.guest-name') : null;
+      if (nameEl && nameInput && nameInput.value) nameEl.textContent = nameInput.value.split(' ')[0];
+      form.style.display = 'none';
+      if (success) { success.classList.add('show'); success.scrollIntoView({ behavior: 'smooth', block: 'center' }); }
+    });
+  });
+</script>
+
+</BaseLayout>

@@ -1,0 +1,48 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+<BaseLayout title="Pricing — Lens Studio" description="Photography pricing: weddings, portraits and commercial work.">
+
+<style>
+  .ls-hero { padding: 10rem 1rem 4rem; text-align: center; }
+  .ls-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+  .ls-hero p { margin: 1rem auto 0; max-width: 44rem; color: rgb(75 85 99); font-size: 1.1rem; line-height: 1.6; }
+  .ls-wrap { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 5rem; }
+  .ls-grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 640px) { .ls-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .ls-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  .ls-card { border: 1px solid #e5e7eb; border-radius: 1rem; overflow: hidden; background: #fff; }
+  .ls-card img { width: 100%; height: 15rem; object-fit: cover; display: block; }
+  .ls-card-body { padding: 1.25rem; }
+  .ls-card-body h3 { font-size: 1.2rem; font-weight: 700; }
+  .ls-card-body p { color: #4b5563; font-size: .95rem; line-height: 1.6; margin-top: .4rem; }
+  .ls-price { color: #db2777; font-weight: 700; }
+  .ls-btn { display: inline-block; background: #111827; color: #fff; border-radius: .6rem; padding: .75rem 1.5rem; font-weight: 600; cursor: pointer; border: none; font-size: .95rem; text-decoration: none; }
+  .ls-btn:hover { opacity: .85; }
+  .ls-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .ls-filter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.5rem 0 .5rem; }
+  .ls-filter button { border: 1px solid #d1d5db; background: #fff; border-radius: 999px; padding: .6rem 1.2rem; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .ls-filter button.active { background: #111827; color: #fff; border-color: #111827; }
+  .ls-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  .ls-table td { padding: .8rem .5rem; border-bottom: 1px solid #eee; }
+  .ls-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .ls-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 44rem; margin: 0 auto; }
+  @media (max-width: 640px) { .ls-form { grid-template-columns: 1fr; } }
+  .ls-form label { display: block; font-size: .9rem; font-weight: 600; text-align: left; }
+  .ls-form input, .ls-form select, .ls-form textarea { width: 100%; margin-top: .35rem; border: 1px solid #d1d5db; border-radius: .6rem; padding: .7rem .8rem; font-size: .95rem; background: #fff; }
+  .ls-form .full { grid-column: 1 / -1; }
+  .ls-success { display: none; max-width: 44rem; margin: 0 auto; border: 1px solid #86efac; background: #f0fdf4; border-radius: 1rem; padding: 1.75rem; text-align: center; }
+  .ls-success.show { display: block; }
+  .ls-success h3 { font-size: 1.3rem; font-weight: 700; color: #15803d; }
+  .ls-success p { margin-top: .5rem; color: #374151; }
+  .ls-article { border: 1px solid #e5e7eb; border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; background: #fff; }
+  .ls-article h2 { font-size: 1.5rem; font-weight: 700; }
+  .ls-article h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.25rem; }
+  .ls-article p { color: #4b5563; line-height: 1.65; margin-top: .75rem; }
+  .ls-article img { width: 100%; height: 18rem; object-fit: cover; border-radius: .75rem; margin-top: 1rem; }
+  dialog#lightbox { border: none; border-radius: .75rem; padding: 0; max-width: 90vw; background: #000; color: #fff; }
+  dialog#lightbox::backdrop { background: rgba(0,0,0,.75); }
+</style>
+<section class="ls-hero"><h1>Honest prices, agreed up front</h1><p>Every price is confirmed in writing before your shoot. Wedding bookings are secured with a 30% deposit.</p></section>
+<div class="ls-wrap"><div class="ls-grid ls-grid-3"><article class="ls-card"><div class="ls-card-body"><h3>Essential</h3><p>For portraits and small shoots</p><p style="margin-top:.75rem"><span class="ls-price" style="font-size:1.9rem">£250</span> per session</p><ul style="margin-top:.75rem;padding-left:1.25rem;line-height:1.9;color:#4b5563"><li>60-minute session</li><li>40+ edited images</li><li>Online gallery to share</li><li>Print release included</li><li>Delivery in 7 days</li></ul><p style="margin-top:1rem"><a href="/contact" class="ls-btn">Book Essential</a></p></div></article><article class="ls-card"><div class="ls-card-body"><h3>Wedding</h3><p>Our most-loved package</p><p style="margin-top:.75rem"><span class="ls-price" style="font-size:1.9rem">£1800</span> from</p><ul style="margin-top:.75rem;padding-left:1.25rem;line-height:1.9;color:#4b5563"><li>Full-day coverage (12 hrs)</li><li>Second photographer</li><li>500+ edited images</li><li>Fine-art album included</li><li>Pre-wedding consultation & shoot</li></ul><p style="margin-top:1rem"><a href="/contact" class="ls-btn">Check my date</a></p></div></article><article class="ls-card"><div class="ls-card-body"><h3>Commercial</h3><p>For brands and businesses</p><p style="margin-top:.75rem"><span class="ls-price" style="font-size:1.9rem">£900</span> from, half day</p><ul style="margin-top:.75rem;padding-left:1.25rem;line-height:1.9;color:#4b5563"><li>Half or full-day coverage</li><li>Licensed for web & print</li><li>Art direction included</li><li>Delivery in 5 working days</li><li>Dedicated account manager</li></ul><p style="margin-top:1rem"><a href="/contact" class="ls-btn">Brief us</a></p></div></article></div><h2 style="font-size:1.6rem;font-weight:700;margin-top:3rem;text-align:center">Full price list</h2><table class="ls-table" style="margin-top:1rem"><tbody><tr><td>Wedding — full day, one photographer</td><td>from £1,800</td></tr><tr><td>Wedding — full day, two photographers</td><td>from £2,400</td></tr><tr><td>Wedding — fine-art album (30 pages)</td><td>£450</td></tr><tr><td>Engagement shoot (90 min)</td><td>£295</td></tr><tr><td>Portrait session (60 min, 40+ images)</td><td>£250</td></tr><tr><td>Family session (90 min)</td><td>£350</td></tr><tr><td>Headshots (30 min, 5 retouched images)</td><td>£150</td></tr><tr><td>Commercial half day</td><td>from £900</td></tr><tr><td>Commercial full day</td><td>from £1,600</td></tr><tr><td>Event coverage (3 hours)</td><td>from £600</td></tr><tr><td>Studio hire (per hour)</td><td>£85</td></tr><tr><td>Additional edited image</td><td>£15</td></tr></tbody></table><p style="text-align:center;margin-top:2rem;color:#4b5563">Our promise: a sneak peek within 48 hours, your full gallery in 3–4 weeks, every image individually edited — and if you don't love your portraits, we reshoot free.</p></div>
+</BaseLayout>

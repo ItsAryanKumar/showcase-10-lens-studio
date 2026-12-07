@@ -1,0 +1,93 @@
+---
+import BaseLayout from "@layouts/BaseLayout.astro";
+---
+<BaseLayout title="Gallery — Lens Studio" description="Portfolio gallery: weddings, portraits and commercial work by Lens Studio.">
+
+<style>
+  .ls-hero { padding: 10rem 1rem 4rem; text-align: center; }
+  .ls-hero h1 { font-size: clamp(2.2rem, 5vw, 3.4rem); font-weight: 700; text-transform: uppercase; letter-spacing: .02em; }
+  .ls-hero p { margin: 1rem auto 0; max-width: 44rem; color: rgb(75 85 99); font-size: 1.1rem; line-height: 1.6; }
+  .ls-wrap { max-width: 72rem; margin: 0 auto; padding: 1rem 1rem 5rem; }
+  .ls-grid { display: grid; gap: 1.5rem; }
+  @media (min-width: 640px) { .ls-grid { grid-template-columns: repeat(2, 1fr); } }
+  @media (min-width: 1024px) { .ls-grid-3 { grid-template-columns: repeat(3, 1fr); } }
+  .ls-card { border: 1px solid #e5e7eb; border-radius: 1rem; overflow: hidden; background: #fff; }
+  .ls-card img { width: 100%; height: 15rem; object-fit: cover; display: block; }
+  .ls-card-body { padding: 1.25rem; }
+  .ls-card-body h3 { font-size: 1.2rem; font-weight: 700; }
+  .ls-card-body p { color: #4b5563; font-size: .95rem; line-height: 1.6; margin-top: .4rem; }
+  .ls-price { color: #db2777; font-weight: 700; }
+  .ls-btn { display: inline-block; background: #111827; color: #fff; border-radius: .6rem; padding: .75rem 1.5rem; font-weight: 600; cursor: pointer; border: none; font-size: .95rem; text-decoration: none; }
+  .ls-btn:hover { opacity: .85; }
+  .ls-btn:disabled { opacity: .5; cursor: not-allowed; }
+  .ls-filter { display: flex; flex-wrap: wrap; gap: .5rem; justify-content: center; margin: 1.5rem 0 .5rem; }
+  .ls-filter button { border: 1px solid #d1d5db; background: #fff; border-radius: 999px; padding: .6rem 1.2rem; font-size: .9rem; font-weight: 600; cursor: pointer; }
+  .ls-filter button.active { background: #111827; color: #fff; border-color: #111827; }
+  .ls-table { width: 100%; border-collapse: collapse; font-size: .98rem; }
+  .ls-table td { padding: .8rem .5rem; border-bottom: 1px solid #eee; }
+  .ls-table td:last-child { text-align: right; font-weight: 700; white-space: nowrap; }
+  .ls-form { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; max-width: 44rem; margin: 0 auto; }
+  @media (max-width: 640px) { .ls-form { grid-template-columns: 1fr; } }
+  .ls-form label { display: block; font-size: .9rem; font-weight: 600; text-align: left; }
+  .ls-form input, .ls-form select, .ls-form textarea { width: 100%; margin-top: .35rem; border: 1px solid #d1d5db; border-radius: .6rem; padding: .7rem .8rem; font-size: .95rem; background: #fff; }
+  .ls-form .full { grid-column: 1 / -1; }
+  .ls-success { display: none; max-width: 44rem; margin: 0 auto; border: 1px solid #86efac; background: #f0fdf4; border-radius: 1rem; padding: 1.75rem; text-align: center; }
+  .ls-success.show { display: block; }
+  .ls-success h3 { font-size: 1.3rem; font-weight: 700; color: #15803d; }
+  .ls-success p { margin-top: .5rem; color: #374151; }
+  .ls-article { border: 1px solid #e5e7eb; border-radius: 1rem; padding: 1.5rem; margin-bottom: 1.5rem; background: #fff; }
+  .ls-article h2 { font-size: 1.5rem; font-weight: 700; }
+  .ls-article h3 { font-size: 1.15rem; font-weight: 700; margin-top: 1.25rem; }
+  .ls-article p { color: #4b5563; line-height: 1.65; margin-top: .75rem; }
+  .ls-article img { width: 100%; height: 18rem; object-fit: cover; border-radius: .75rem; margin-top: 1rem; }
+  dialog#lightbox { border: none; border-radius: .75rem; padding: 0; max-width: 90vw; background: #000; color: #fff; }
+  dialog#lightbox::backdrop { background: rgba(0,0,0,.75); }
+</style>
+<section class="ls-hero"><h1>The portfolio</h1><p>Weddings, portraits and commercial work — click any photo to view it full screen.</p></section>
+<div class="ls-wrap"><div class="ls-filter"><button type="button" data-filter-btn="all">All work</button><button type="button" data-filter-btn="wedding">Weddings</button><button type="button" data-filter-btn="portrait">Portraits</button><button type="button" data-filter-btn="commercial">Commercial</button></div><p id="filter-count" style="text-align:center;color:#6b7280"></p><p id="filter-empty" style="display:none;text-align:center;padding:2rem 0;color:#6b7280">No photos match — try another category.</p><div class="ls-grid ls-grid-3"><figure class="ls-card" data-filter-card data-cat="wedding" data-caption="Hannah & Mark — first dance, June 2025" style="cursor:pointer"><img src="https://images.unsplash.com/photo-1519741497674-611481863552?auto=format&fit=crop&w=1200&q=80" alt="Wedding couple" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:#4b5563">Hannah & Mark — first dance, June 2025</figcaption></figure><figure class="ls-card" data-filter-card data-cat="wedding" data-caption="The bride, moments before the ceremony" style="cursor:pointer"><img src="https://images.unsplash.com/photo-1520854221256-17451cc331bf?auto=format&fit=crop&w=1200&q=80" alt="Bride" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:#4b5563">The bride, moments before the ceremony</figcaption></figure><figure class="ls-card" data-filter-card data-cat="portrait" data-caption="Portrait series — natural light, Shoreditch" style="cursor:pointer"><img src="https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=1200&q=80" alt="Portrait of a man" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:#4b5563">Portrait series — natural light, Shoreditch</figcaption></figure><figure class="ls-card" data-filter-card data-cat="portrait" data-caption="Portrait series — studio, soft window light" style="cursor:pointer"><img src="https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=1200&q=80" alt="Portrait of a woman" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:#4b5563">Portrait series — studio, soft window light</figcaption></figure><figure class="ls-card" data-filter-card data-cat="commercial" data-caption="Behind the scenes — the tools of the trade" style="cursor:pointer"><img src="https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1200&q=80" alt="Camera" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:#4b5563">Behind the scenes — the tools of the trade</figcaption></figure><figure class="ls-card" data-filter-card data-cat="commercial" data-caption="On location — commercial shoot, Soho" style="cursor:pointer"><img src="https://images.unsplash.com/photo-1493863641943-9b68992a8d07?auto=format&fit=crop&w=1200&q=80" alt="Photographer at work" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:#4b5563">On location — commercial shoot, Soho</figcaption></figure><figure class="ls-card" data-filter-card data-cat="wedding" data-caption="Golden hour — engagement shoot, Richmond Park" style="cursor:pointer"><img src="https://images.unsplash.com/photo-1471341971476-ae15ff5dd4ea?auto=format&fit=crop&w=1200&q=80" alt="Photographer" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:#4b5563">Golden hour — engagement shoot, Richmond Park</figcaption></figure><figure class="ls-card" data-filter-card data-cat="wedding" data-caption="Confetti moment — St Paul's, May 2025" style="cursor:pointer"><img src="https://images.unsplash.com/photo-1511285560929-80b456fea0bc?auto=format&fit=crop&w=1200&q=80" alt="Wedding celebration" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:#4b5563">Confetti moment — St Paul's, May 2025</figcaption></figure><figure class="ls-card" data-filter-card data-cat="commercial" data-caption="Editorial — product series for a London brand" style="cursor:pointer"><img src="https://images.unsplash.com/photo-1554048612-b6a482bc67e5?auto=format&fit=crop&w=1200&q=80" alt="Camera in hand" loading="lazy" /><figcaption style="padding:.9rem 1.1rem;font-size:.9rem;color:#4b5563">Editorial — product series for a London brand</figcaption></figure></div><p style="text-align:center;margin-top:2.5rem"><a href="/portfolio/" class="ls-btn">See full wedding stories</a> <a href="/contact" class="ls-btn" style="background:#db2777">Book a shoot</a></p></div><dialog id="lightbox"><div style="position:relative"><img id="lightbox-img" src="" alt="" style="width:100%;max-height:75vh;object-fit:contain;background:#000" /><p id="lightbox-cap" style="padding:.9rem;text-align:center;font-size:.9rem"></p><button id="lb-close" type="button" aria-label="Close" style="position:absolute;top:.5rem;right:.5rem;background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:999px;padding:.4rem .8rem;font-size:1.1rem;cursor:pointer">✕</button><button id="lb-prev" type="button" aria-label="Previous photo" style="position:absolute;left:.5rem;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:999px;padding:.5rem .9rem;font-size:1.2rem;cursor:pointer">‹</button><button id="lb-next" type="button" aria-label="Next photo" style="position:absolute;right:.5rem;top:50%;transform:translateY(-50%);background:rgba(255,255,255,.2);color:#fff;border:none;border-radius:999px;padding:.5rem .9rem;font-size:1.2rem;cursor:pointer">›</button></div></dialog>
+<script>
+  (function () {
+    var buttons = document.querySelectorAll('[data-filter-btn]');
+    var cards = document.querySelectorAll('[data-filter-card]');
+    var count = document.getElementById('filter-count');
+    var empty = document.getElementById('filter-empty');
+    function apply(filter) {
+      var shown = 0;
+      cards.forEach(function (card) {
+        var show = filter === 'all' || card.getAttribute('data-cat') === filter;
+        card.style.display = show ? '' : 'none';
+        if (show) shown += 1;
+      });
+      if (count) count.textContent = shown + (shown === 1 ? ' photo' : ' photos');
+      if (empty) empty.style.display = shown > 0 ? 'none' : 'block';
+      buttons.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-filter-btn') === filter); });
+    }
+    buttons.forEach(function (b) { b.addEventListener('click', function () { apply(b.getAttribute('data-filter-btn')); }); });
+    var dialog = document.getElementById('lightbox');
+    var lbImg = document.getElementById('lightbox-img');
+    var lbCap = document.getElementById('lightbox-cap');
+    var visible = [];
+    var current = 0;
+    function refreshVisible() { visible = Array.prototype.slice.call(cards).filter(function (c) { return c.style.display !== 'none'; }); }
+    function show(i) {
+      refreshVisible();
+      current = (i + visible.length) % visible.length;
+      var img = visible[current].querySelector('img');
+      if (lbImg && img) { lbImg.src = img.src; lbImg.alt = img.alt; }
+      if (lbCap) lbCap.textContent = visible[current].getAttribute('data-caption') || img.alt;
+    }
+    cards.forEach(function (card) {
+      card.addEventListener('click', function () { refreshVisible(); show(visible.indexOf(card)); if (dialog && dialog.showModal) dialog.showModal(); });
+    });
+    var prev = document.getElementById('lb-prev');
+    var next = document.getElementById('lb-next');
+    var close = document.getElementById('lb-close');
+    if (prev) prev.addEventListener('click', function () { show(current - 1); });
+    if (next) next.addEventListener('click', function () { show(current + 1); });
+    if (close) close.addEventListener('click', function () { if (dialog) dialog.close(); });
+    if (dialog) dialog.addEventListener('click', function (e) { if (e.target === dialog) dialog.close(); });
+    apply('all');
+  })();
+</script>
+
+</BaseLayout>
